@@ -52,7 +52,7 @@ export default function Home() {
               </div>
             </header>
             <div className={styles.heroContent}>
-              <p className={styles.eyebrow}>A FABRIC MOD FOR APPLE SILICON</p>
+              <p className={styles.eyebrow}>A Fabric mod for Apple Silicon</p>
               <h1 id="hero-title">Minecraft.<br /><span>Rendered in Metal.</span></h1>
               <p className={styles.intro}>
                 MetalRender brings Apple’s Metal graphics API to Minecraft Java Edition for smoother gameplay on Apple Silicon.
@@ -72,33 +72,37 @@ export default function Home() {
 
         <div className={styles.shell}>
           <section id="comparison" className={styles.comparison} aria-labelledby="comparison-title">
-            <div className={styles.comparisonCopy}>
-              <h2 id="comparison-title">How it compares</h2>
+            <div className={styles.sectionLead}>
+              <h2 id="comparison-title">How it compares.</h2>
               <p>Published FPS readings at 32 chunks of render distance and 5 chunks of simulation distance. The MetalRender run used v2.0.1.</p>
-              <dl className={styles.results} aria-label="Recorded frames per second">
-                {results.map(({ name, fps }) => (
-                  <div className={styles.result} key={name}>
-                    <dt>{name}</dt>
-                    <dd>
-                      <span className={styles.barTrack} aria-hidden="true">
-                        <span style={{ width: `${fps / 3}%` }} />
-                      </span>
-                      <strong>{fps} FPS</strong>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className={styles.note}>
-                MetalRender used mesh shaders, indirect command buffers and MetalFX Spatial at 50%. Vanilla used the
-                Fabric Rendering API. These are readings from one scene with different renderer settings.
-                {" "}<a href={gallery}>See the benchmark gallery <IconArrowUpRight size={15} aria-hidden="true" /></a>
-              </p>
             </div>
-            <BenchmarkSlider />
+            <div className={styles.comparisonPanels}>
+              <BenchmarkSlider />
+              <div className={styles.comparisonCopy}>
+                <dl aria-label="Recorded frames per second">
+                  {results.map(({ name, fps }) => (
+                    <div className={styles.result} key={name}>
+                      <dt>{name}</dt>
+                      <dd>
+                        <span className={styles.barTrack} aria-hidden="true">
+                          <span style={{ width: `${fps / 3}%` }} />
+                        </span>
+                        <strong>{fps} FPS</strong>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className={styles.note}>
+                  MetalRender used mesh shaders, indirect command buffers and MetalFX Spatial at 50%. Vanilla used the
+                  Fabric Rendering API. These are readings from one scene with different renderer settings.
+                  {" "}<a href={gallery}>See the benchmark gallery <IconArrowUpRight size={15} aria-hidden="true" /></a>
+                </p>
+              </div>
+            </div>
           </section>
 
           <section id="compatibility" className={styles.compatibility} aria-labelledby="compatibility-title">
-            <h2 id="compatibility-title">Compatibility</h2>
+            <h2 id="compatibility-title">What you’ll need.</h2>
             <dl className={styles.requirements}>
               {requirements.map(({ label, value, Icon }) => (
                 <div key={label} className={styles.requirement}>

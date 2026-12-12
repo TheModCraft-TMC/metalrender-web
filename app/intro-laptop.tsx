@@ -13,9 +13,11 @@ export function IntroLaptop({ children }: { children: ReactNode }) {
   return (
     <div className={styles.introBand}>
       <div className={styles.introControls}>
-        <span>MetalRender</span>
-        <p>Scroll to open <span aria-hidden="true">↓</span></p>
-        <a href="#comparison">Skip to performance</a>
+        <a className={styles.introSkip} href="#comparison">Skip to performance <span aria-hidden="true">↘</span></a>
+        <div className={styles.introLockup}>
+          <p>MetalRender</p>
+          <span>Scroll to open <span aria-hidden="true">↓</span></span>
+        </div>
       </div>
       <ModelLaptopScroll
         modelSrc={publicPath("/models/MacbookProM5.glb")}
