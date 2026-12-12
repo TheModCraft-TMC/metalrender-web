@@ -1,69 +1,139 @@
-import Image from "next/image";
+import IconDownload from "@tabler/icons-react/icons/IconDownload";
+import IconArrowUpRight from "@tabler/icons-react/icons/IconArrowUpRight";
+import IconBrandGithub from "@tabler/icons-react/icons/IconBrandGithub";
+import IconCpu from "@tabler/icons-react/icons/IconCpu";
+import IconDeviceLaptop from "@tabler/icons-react/icons/IconDeviceLaptop";
+import IconLayersIntersect from "@tabler/icons-react/icons/IconLayersIntersect";
+import IconStack2 from "@tabler/icons-react/icons/IconStack2";
+import { BenchmarkSlider } from "./benchmark-slider";
+import { IntroLaptop } from "./intro-laptop";
+import styles from "./home.module.css";
+
+const modrinth = "https://modrinth.com/mod/metalrender";
+const releases = `${modrinth}/versions`;
+const gallery = `${modrinth}/gallery`;
+const github = "https://github.com/webblepebbles/MetalRender";
+
+const requirements = [
+  { label: "Hardware", value: "Apple Silicon · M1 or newer", Icon: IconCpu },
+  { label: "Operating system", value: "macOS 27.x", Icon: IconDeviceLaptop },
+  { label: "Mod loader", value: "Fabric + Fabric API", Icon: IconStack2 },
+];
+
+const results = [
+  { name: "MetalRender", fps: 294 },
+  { name: "Mcopt", fps: 79 },
+  { name: "Metallum", fps: 65 },
+  { name: "Vanilla + FRAPI", fps: 27 },
+  { name: "Sodium", fps: 26 },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+    <div className={styles.site} id="top">
+      <main>
+        <IntroLaptop>
+          <div className={styles.revealedPage}>
+            <header className={styles.header}>
+              <div className={styles.headerInner}>
+                <a className={styles.brand} href="#top">
+                  <span className={styles.brandMark}><IconLayersIntersect size={21} aria-hidden="true" /></span>
+                  MetalRender
+                </a>
+                <nav className={styles.nav} aria-label="Main navigation">
+                  <a href="#comparison">Performance</a>
+                  <a href="#compatibility">Compatibility</a>
+                  <a href="#install">Installation</a>
+                </nav>
+                <a className={styles.source} href={github}>
+                  <IconBrandGithub size={19} aria-hidden="true" />
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </header>
+            <div className={styles.heroContent}>
+              <p className={styles.eyebrow}>A FABRIC MOD FOR APPLE SILICON</p>
+              <h1 id="hero-title">Minecraft.<br /><span>Rendered in Metal.</span></h1>
+              <p className={styles.intro}>
+                MetalRender brings Apple’s Metal graphics API to Minecraft Java Edition for smoother gameplay on Apple Silicon.
+              </p>
+              <div className={styles.actions}>
+                <a className={styles.primary} href={releases}>
+                  <IconDownload size={20} aria-hidden="true" />
+                  Download on Modrinth
+                </a>
+                <a className={styles.secondary} href="#comparison">
+                  Compare performance
+                </a>
+              </div>
+            </div>
+          </div>
+        </IntroLaptop>
+
+        <div className={styles.shell}>
+          <section id="comparison" className={styles.comparison} aria-labelledby="comparison-title">
+            <div className={styles.comparisonCopy}>
+              <h2 id="comparison-title">How it compares</h2>
+              <p>Published FPS readings at 32 chunks of render distance and 5 chunks of simulation distance. The MetalRender run used v2.0.1.</p>
+              <dl className={styles.results} aria-label="Recorded frames per second">
+                {results.map(({ name, fps }) => (
+                  <div className={styles.result} key={name}>
+                    <dt>{name}</dt>
+                    <dd>
+                      <span className={styles.barTrack} aria-hidden="true">
+                        <span style={{ width: `${fps / 3}%` }} />
+                      </span>
+                      <strong>{fps} FPS</strong>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className={styles.note}>
+                MetalRender used mesh shaders, indirect command buffers and MetalFX Spatial at 50%. Vanilla used the
+                Fabric Rendering API. These are readings from one scene with different renderer settings.
+                {" "}<a href={gallery}>See the benchmark gallery <IconArrowUpRight size={15} aria-hidden="true" /></a>
+              </p>
+            </div>
+            <BenchmarkSlider />
+          </section>
+
+          <section id="compatibility" className={styles.compatibility} aria-labelledby="compatibility-title">
+            <h2 id="compatibility-title">Compatibility</h2>
+            <dl className={styles.requirements}>
+              {requirements.map(({ label, value, Icon }) => (
+                <div key={label} className={styles.requirement}>
+                  <span className={styles.requirementIcon}><Icon size={21} aria-hidden="true" /></span>
+                  <div><dt>{label}</dt><dd>{value}</dd></div>
+                </div>
+              ))}
+            </dl>
+            <p className={styles.note}>
+              Remove Sodium, Iris, Distant Horizons, Voxy and C2ME from your profile before launching.
+              Check <a href={releases}>Modrinth</a> for a build that matches your Minecraft version.
+            </p>
+          </section>
+
+          <section id="install" className={styles.install} aria-labelledby="install-title">
+            <div>
+              <h2 id="install-title">Install MetalRender</h2>
+              <p>Set up a Fabric profile in Minecraft Java Edition.</p>
+            </div>
+            <ol>
+              <li>Install <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> for your Minecraft version.</li>
+              <li>Put <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> and <a href={releases}>MetalRender</a> in your <code>mods</code> folder.</li>
+              <li>Launch Minecraft using your Fabric profile.</li>
+            </ol>
+          </section>
         </div>
       </main>
+
+      <footer className={styles.footer}>
+        <span>MetalRender</span>
+        <div>
+          <a href={modrinth}>Modrinth</a>
+          <a href={`${github}/issues`}>Report an issue <IconArrowUpRight size={15} aria-hidden="true" /></a>
+        </div>
+      </footer>
     </div>
   );
 }
